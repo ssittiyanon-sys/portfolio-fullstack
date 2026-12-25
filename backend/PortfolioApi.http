@@ -1,0 +1,11 @@
+@PortfolioApi_HostAddress = http://localhost:5247
+
+GET {{PortfolioApi_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{PortfolioApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

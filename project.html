@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>รายละเอียดผลงาน — Suppakorn Sittiyanon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/webp" href="images/logo.webp" />
+  <script src="project.js" defer></script>
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="index.html#Works" class="btn btn-outline btn-sm">← กลับหน้าผลงาน</a>
+        <a href="index.html" class="brand"><span class="brand-mark">SS</span><span>s.sittiyanon</span></a>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="สลับโหมดสี" title="สลับ Dark / Light Mode">☀️</button>
+        <select class="lang-select" id="lang-select">
+          <option value="th">ไทย</option>
+          <option value="en">EN</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" style="padding: 3rem 1.5rem 5rem; max-width: 960px;">
+    <section id="project-header" class="cs-header">
+      <div class="hero-eyebrow"><span class="dot"></span><span id="cs-category">LOADING</span></div>
+      <h1 id="cs-title" style="font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.2; margin-bottom: 1rem;">กำลังโหลด...</h1>
+      <p id="cs-desc" class="hero-intro" style="margin-bottom: 1.5rem;"></p>
+      <div id="cs-tags" class="tag-row" style="margin-bottom: 1.5rem;"></div>
+      <div style="display:flex; gap:0.75rem; flex-wrap:wrap; margin-bottom:2rem;">
+        <a id="cs-external-link" href="#" target="_blank" rel="noopener" class="btn btn-primary hidden">เปิดลิงก์ผลงาน ↗</a>
+        <button type="button" id="btn-toggle-editor" class="btn btn-outline hidden">✏️ จัดแต่งเลย์เอาต์หน้า</button>
+      </div>
+      <img id="cs-cover" class="cs-cover hidden" alt="Project cover" />
+    </section>
+
+    <article id="cs-blocks-view" class="cs-blocks-view"></article>
+
+    <!-- แผงนี้จะถูกซ่อนและล้าง DOM เสมอสำหรับ Guest -->
+    <section id="cs-editor-panel" class="hire-card hidden" style="margin-top: 3rem;" aria-hidden="true">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem;">
+        <div>
+          <p class="section-eyebrow">Block Layout Editor</p>
+          <h3 style="margin:0;">จัดแต่งข้อความและรูปภาพ</h3>
+        </div>
+        <button type="button" class="btn btn-accent" id="btn-save-blocks">💾 บันทึกเลย์เอาต์ลง SQL</button>
+      </div>
+
+      <div id="cs-editor-list" class="cs-editor-list"></div>
+
+      <div class="cs-add-bar">
+        <button type="button" class="btn btn-outline btn-sm" data-add="heading">+ หัวข้อ</button>
+        <button type="button" class="btn btn-outline btn-sm" data-add="paragraph">+ ข้อความ</button>
+        <button type="button" class="btn btn-outline btn-sm" data-add="image">+ รูปภาพ</button>
+        <button type="button" class="btn btn-outline btn-sm" data-add="video">+ วิดีโอ</button>
+        <button type="button" class="btn btn-outline btn-sm" data-add="media-left">+ รูปซ้าย / ข้อความขวา</button>
+        <button type="button" class="btn btn-outline btn-sm" data-add="media-right">+ ข้อความซ้าย / รูปขวา</button>
+      </div>
+      <div id="cs-toast" class="form-toast"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Suppakorn Sittiyanon</span>
+      <span>s.sittiyanon@gmail.com · 082-992-4494</span>
+    </div>
+  </footer>
+</body>
+</html>

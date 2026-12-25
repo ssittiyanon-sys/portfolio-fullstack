@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suppakorn Sittiyanon (Jeff) — 3D Artist & Software Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+  <script src="main.js" defer></script>
+</head>
+<body>
+
+  <!-- 1. STICKY 3-ZONE HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button type="button" class="icon-btn" id="drawer-open-btn" aria-label="เมนู">☰</button>
+        <a href="#" class="brand"><span class="brand-mark">SS</span><span>s.sittiyanon</span></a>
+      </div>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="#Works" data-i18n="nav_works">ผลงาน</a></li>
+          <li><a href="#Skills" data-i18n="nav_skills">ทักษะ</a></li>
+          <li><a href="#Hire" data-i18n="nav_hire">จ้างงาน</a></li>
+          <li><a href="#Contact" data-i18n="nav_contact">ติดต่อ</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="สลับโหมดสี" title="สลับ Dark / Light Mode">☀️</button>
+        <select class="lang-select" id="lang-select">
+          <option value="th">ไทย</option>
+          <option value="en">EN</option>
+        </select>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. SLIDE-OUT DRAWER (LOGIN & ADMIN) -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="side-drawer" id="side-drawer">
+    <div class="drawer-header">
+      <div class="brand"><span class="brand-mark">SS</span><span>Admin Panel</span></div>
+      <button type="button" class="icon-btn" id="drawer-close-btn">✕</button>
+    </div>
+
+    <form class="drawer-form" id="login-form">
+      <fieldset>
+        <legend data-i18n="login_legend">เข้าสู่ระบบผู้ดูแล (Admin)</legend>
+        <div class="form-field">
+          <label>Username</label>
+          <input type="text" id="login-username" placeholder="username" required />
+        </div>
+        <div class="form-field">
+          <label>Password</label>
+          <input type="password" id="login-password" placeholder="password" required />
+        </div>
+        <button type="submit" class="btn btn-accent btn-full" data-i18n="login_btn">เข้าสู่ระบบ</button>
+        <div class="form-toast" id="login-toast"></div>
+      </fieldset>
+    </form>
+
+    <div id="admin-menu" class="hidden" style="display:flex; flex-direction:column; gap:0.75rem;">
+      <p class="text-accent">ล็อกอินแล้ว: <strong id="admin-user-label"></strong></p>
+      <button type="button" class="btn btn-outline btn-full" id="btn-edit-hero">✏️ แก้ไข Hero & รูปโปรไฟล์</button>
+      <button type="button" class="btn btn-outline btn-full" id="btn-add-project">➕ เพิ่มผลงาน Art / Dev</button>
+      <button type="button" class="btn btn-outline btn-full" id="btn-edit-skills">📊 แก้ไขสไลเดอร์ Skills</button>
+      <button type="button" class="btn btn-outline btn-full" id="btn-view-inbox">📩 ดูข้อความติดต่อ (SQL)</button>
+      <button type="button" class="btn btn-danger btn-full" id="btn-logout">ออกจากระบบ</button>
+    </div>
+  </aside>
+
+  <!-- 3. MAIN CONTENT (DYNAMIC FROM SQL) -->
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero" id="Hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="hero-eyebrow"><span class="dot"></span><span id="hero-badge" data-i18n="hero_badge">พร้อมรับงาน Artist และ Developer</span></div>
+            <h1 id="hero-title" data-i18n-html="hero_title">
+              Creative Manager, <span class="text-accent">3D Artist</span> &amp; Software Developer
+            </h1>
+            <p class="hero-intro" id="hero-intro">...</p>
+            <div class="hero-cta">
+              <a href="#Hire" class="btn btn-primary" data-i18n="hero_cta_hire">ติดต่อจ้างงาน</a>
+              <a href="#Works" class="btn btn-outline" data-i18n="hero_cta_works">ดูผลงาน</a>
+            </div>
+          </div>
+          <figure class="portrait-card">
+            <img id="hero-portrait" class="portrait-img" src="https://placehold.co/640x800/18181b/d94848?text=Loading" alt="Portrait" />
+            <figcaption class="portrait-caption">
+              <div><strong data-i18n="hero_portrait_name">Suppakorn Sittiyanon</strong><small data-i18n="hero_portrait_caption">Art & Dev Portfolio</small></div>
+              <span class="tag">2026</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- ENDLESS TOOL MARQUEE (2-Layer Seamless) -->
+      <div class="tool-marquee-wrap">
+        <div class="tool-track">
+          <div class="tool-group">
+            <span class="tool-item">Photoshop</span>
+            <span class="tool-item">Illustrator</span>
+            <span class="tool-item">Blender</span>
+            <span class="tool-item">ZBrush</span>
+            <span class="tool-item">Substance Painter</span>
+            <span class="tool-item">After Effects</span>
+            <span class="tool-item">Premiere Pro</span>
+            <span class="tool-item">C# / ASP.NET Core</span>
+            <span class="tool-item">SQL Server</span>
+            <span class="tool-item">HTML · CSS · JS</span>
+            <span class="tool-item">Python</span>
+          </div>
+          <div class="tool-group" aria-hidden="true">
+            <span class="tool-item">Photoshop</span>
+            <span class="tool-item">Illustrator</span>
+            <span class="tool-item">Blender</span>
+            <span class="tool-item">ZBrush</span>
+            <span class="tool-item">Substance Painter</span>
+            <span class="tool-item">After Effects</span>
+            <span class="tool-item">Premiere Pro</span>
+            <span class="tool-item">C# / ASP.NET Core</span>
+            <span class="tool-item">SQL Server</span>
+            <span class="tool-item">HTML · CSS · JS</span>
+            <span class="tool-item">Python</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WORKS SECTION (2-COLUMN SPLIT) -->
+    <section id="Works" class="section section-divider">
+      <div class="container">
+        <div class="works-header">
+          <div>
+            <p class="section-eyebrow">Works & Case Studies</p>
+            <h2 class="section-title" id="works-title" data-i18n="works_title">ผลงานที่ผ่านมา</h2>
+          </div>
+          <div class="tab-bar">
+            <button type="button" class="tab-btn active" data-filter="all" data-i18n="tab_all">ทั้งหมด</button>
+            <button type="button" class="tab-btn" data-filter="art" data-i18n="tab_art">Art Life</button>
+            <button type="button" class="tab-btn" data-filter="dev" data-i18n="tab_dev">Dev Life</button>
+          </div>
+        </div>
+        <div class="works-split">
+          <div class="works-column" id="col-art">
+            <div class="column-header"><h3>Art Life (2D / 3D / VFX)</h3></div>
+            <div class="cards-grid" id="art-cards-grid"></div>
+          </div>
+          <div class="works-column" id="col-dev">
+            <div class="column-header"><h3>Dev Life (Software / API)</h3></div>
+            <div class="cards-grid" id="dev-cards-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS SECTION (BENTO 2-COLUMN SLIDERS) -->
+    <section id="Skills" class="section section-divider">
+      <div class="container">
+        <p class="section-eyebrow">Capabilities</p>
+        <h2 class="section-title" id="skills-title" data-i18n="skills_title">ทักษะและความชำนาญ</h2>
+        <div class="skills-bento">
+          <article class="bento-card">
+            <h3 data-i18n="skills_have">ทักษะที่มีอยู่</h3>
+            <ul class="skill-list" id="skills-have-list"></ul>
+          </article>
+          <article class="bento-card">
+            <h3 data-i18n="skills_learning">ทักษะที่กำลังฝึกฝน</h3>
+            <ul class="skill-list" id="skills-learning-list"></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HIRE / CONTACT FORM (SQL + EMAIL) -->
+    <section id="Hire" class="section section-divider">
+      <div class="container">
+        <p class="section-eyebrow">Let's Talk</p>
+        <h2 class="section-title" data-i18n="hire_title">ติดต่อจ้างงาน</h2>
+        <div class="hire-card">
+          <form id="hire-form">
+            <div class="hire-grid">
+              <div class="form-field">
+                <label for="contact-name" data-i18n="hire_name">ชื่อลูกค้า</label>
+                <input type="text" id="contact-name" required />
+              </div>
+              <div class="form-field">
+                <label for="contact-email" data-i18n="hire_email">อีเมลติดต่อกลับ</label>
+                <input type="email" id="contact-email" required />
+              </div>
+              <div class="form-field">
+                <label for="job-select" data-i18n="hire_type">ประเภทงาน</label>
+                <select id="job-select">
+                  <option value="Art 2D/3D" data-i18n="opt_art">งานสาย Art 2D/3D</option>
+                  <option value="Software Dev" data-i18n="opt_dev">งานสาย Software Development</option>
+                  <option value="Web Dev" data-i18n="opt_web">งานสร้างเว็บไซต์</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="customer-deadline" data-i18n="hire_deadline">กำหนดส่ง</label>
+                <input type="date" id="customer-deadline" />
+              </div>
+              <div class="form-field full">
+                <label for="long-brief" data-i18n="hire_brief">บรีฟงาน</label>
+                <textarea id="long-brief" rows="4" placeholder="รายละเอียดโปรเจกต์..." data-i18n-placeholder="hire_brief_ph"></textarea>
+              </div>
+              <div class="form-field full">
+                <label for="customer-budget">
+                  <span data-i18n="hire_budget">งบประมาณโดยประมาณ</span>:
+                  <strong id="budget-display" class="text-accent">10,000</strong>
+                  <span data-i18n="currency">บาท</span>
+                </label>
+                <input type="range" id="customer-budget" min="0" max="100000" step="1000" value="10000" />
+              </div>
+              <div class="full">
+                <button type="submit" class="btn btn-accent" data-i18n="hire_submit">ส่งรายละเอียด</button>
+                <div class="form-toast" id="hire-toast"></div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="Contact" class="site-footer">
+    <div class="container footer-bottom">
+      <span>&copy; 2026 Suppakorn Sittiyanon</span>
+      <span>s.sittiyanon@gmail.com · 082-992-4494</span>
+    </div>
+  </footer>
+
+  <!-- MODALS FOR ADMIN EDITING -->
+  <dialog id="modal-hero">
+    <form id="form-hero">
+      <h3>แก้ไข Hero & รูปโปรไฟล์</h3>
+      <input type="text" id="edit-hero-title-th" placeholder="หัวข้อ (TH) เช่น Creative Manager, <span class=&quot;text-accent&quot;>3D Artist</span>" required />
+      <input type="text" id="edit-hero-title-en" placeholder="หัวข้อ (EN)" required />
+      <textarea id="edit-hero-sub-th" placeholder="คำโปรย (TH)"></textarea>
+      <label style="font-size:0.85rem;">อัปโหลดรูป Portrait ใหม่:</label>
+      <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
+        <input type="file" id="edit-hero-file" accept="image/*" />
+        <button type="button" class="btn btn-danger btn-sm" id="btn-delete-hero-image">🗑️ ลบรูปปัจจุบัน</button>
+      </div>
+      <input type="hidden" id="edit-hero-portrait-url" />
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-accent">บันทึก</button>
+        <button type="button" class="btn btn-outline" onclick="this.closest('dialog').close()">ปิด</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="modal-project">
+    <form id="form-project">
+      <h3>เพิ่มผลงานใหม่</h3>
+      <select id="proj-cat"><option value="art">Art Life</option><option value="dev">Dev Life</option></select>
+      <input type="text" id="proj-title-th" placeholder="ชื่อผลงาน (TH)" required />
+      <input type="text" id="proj-title-en" placeholder="ชื่อผลงาน (EN)" required />
+      <textarea id="proj-desc-th" placeholder="รายละเอียด (TH)"></textarea>
+      <input type="text" id="proj-tags" placeholder="Tags เช่น Blender,ZBrush หรือ C#,SQL" />
+      <input type="url" id="proj-url" placeholder="ลิงก์ผลงาน (https://...)" />
+      <label style="font-size:0.85rem;">อัปโหลดรูปหน้าปกผลงาน:</label>
+      <input type="file" id="proj-file" accept="image/*" />
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-accent">บันทึก</button>
+        <button type="button" class="btn btn-outline" onclick="this.closest('dialog').close()">ปิด</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal แก้ไขสไลเดอร์ Skills แบบ Interactive -->
+  <dialog id="modal-skills" style="max-width: 620px;">
+    <form id="form-skills">
+      <h3>📊 แก้ไขสไลเดอร์ Skills</h3>
+
+      <div class="skill-editor-group">
+        <div class="skill-editor-header">
+          <strong>ทักษะที่มีอยู่ (Core Skills)</strong>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-add-skill-have">+ เพิ่มทักษะ</button>
+        </div>
+        <div id="skills-editor-have" class="skill-editor-list"></div>
+      </div>
+
+      <div class="skill-editor-group">
+        <div class="skill-editor-header">
+          <strong>ทักษะที่กำลังฝึกฝน (Learning)</strong>
+          <button type="button" class="btn btn-outline btn-sm" id="btn-add-skill-learning">+ เพิ่มทักษะ</button>
+        </div>
+        <div id="skills-editor-learning" class="skill-editor-list"></div>
+      </div>
+
+      <div class="modal-actions">
+        <button type="submit" class="btn btn-accent">บันทึกทั้งหมดลง SQL</button>
+        <button type="button" class="btn btn-outline" onclick="this.closest('dialog').close()">ปิด</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Modal ดูข้อความติดต่อจาก SQL -->
+  <dialog id="modal-inbox" style="max-width: 640px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+      <h3>📩 ข้อความติดต่อจ้างงาน (SQL)</h3>
+      <button type="button" class="btn btn-outline btn-sm" id="btn-refresh-inbox">🔄 รีเฟรช</button>
+    </div>
+    <div id="inbox-list" style="max-height:65vh; overflow-y:auto; display:flex; flex-direction:column; gap:0.85rem;"></div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" onclick="this.closest('dialog').close()">ปิด</button>
+    </div>
+  </dialog>
+</body>
+</html>
